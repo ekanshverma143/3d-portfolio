@@ -16,7 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
   autoPublish: false,
   autoPerDay: 0,
   slots: ["11:30", "19:30"],
-  voice: "am_michael",
+  voice: "hm_omega",
   clipCredit: "",
 };
 
