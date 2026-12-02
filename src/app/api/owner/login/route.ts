@@ -25,7 +25,7 @@ export async function POST(req: NextRequest) {
   res.cookies.set(OWNER_COOKIE, session.value, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/",
     maxAge: session.maxAge,
   });
