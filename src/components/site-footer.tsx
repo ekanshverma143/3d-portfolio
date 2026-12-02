@@ -53,6 +53,11 @@ export function SiteFooter() {
                 RSS
               </a>
             </li>
+            <li>
+              <Link href="/privacy" className="text-muted transition-colors hover:text-fg">
+                Privacy
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
