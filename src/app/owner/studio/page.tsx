@@ -20,6 +20,8 @@ const input =
   "mt-1.5 h-11 w-full rounded-xl border border-line-strong bg-ink px-3.5 text-[15px] outline-none placeholder:text-faint focus:border-signal";
 const btn = "h-11 cursor-pointer rounded-full bg-fg px-5 text-sm font-medium text-ink transition-colors hover:bg-signal disabled:cursor-not-allowed disabled:opacity-40";
 const ghost = "h-11 cursor-pointer rounded-full border border-line-strong px-5 text-sm text-muted hover:text-fg";
+// The blob store answers ?download=1 with Content-Disposition: attachment, so the file saves instead of playing.
+const downloadHref = (url: string) => `${url}${url.includes("?") ? "&" : "?"}download=1`;
 const card = "min-w-0 rounded-2xl border border-line bg-panel p-5 sm:p-6";
 
 function Conn({ name, connected, who, connectHref, disconnectAction, canConnect }: { name: string; connected: boolean; who?: string; connectHref: string; disconnectAction: string; canConnect: boolean }) {
@@ -66,6 +68,9 @@ function ReviewCard({ v, canPublish }: { v: Video; canPublish: boolean }) {
           <button className={ghost}>Reject</button>
         </form>
       </div>
+      <a href={downloadHref(v.blobUrl)} className={`${ghost} mt-2 inline-flex w-full items-center justify-center`}>
+        Download for Instagram
+      </a>
       <p className="mt-2 font-mono text-[11px] text-faint">
         {v.kind === "clip" ? "Clip" : "Short"} · made {when(v.createdAt)}
         {v.durationSec ? ` · ${Math.round(v.durationSec)}s` : ""}
@@ -210,6 +215,11 @@ export default async function StudioPage({ searchParams }: { searchParams: Promi
                         </a>
                       )}
                       {v.instagram?.state === "processing" && <span>Instagram processing</span>}
+                      {v.blobUrl && (
+                        <a href={downloadHref(v.blobUrl)} className="hover:text-fg">
+                          Download
+                        </a>
+                      )}
                     </p>
                   </div>
                   <span className="font-mono text-sm tabular-nums">{n(total)}</span>
