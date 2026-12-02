@@ -1,11 +1,22 @@
 import { createPublicKey, verify } from "node:crypto";
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { issueSignedToken } from "@vercel/blob";
+import { handleUpload, handleUploadPresigned, type HandleUploadBody, type HandleUploadPresignedBody } from "@vercel/blob/client";
 import { NextResponse } from "next/server";
 import { WORKER_PUBLIC_KEY } from "@/lib/studio/worker-key";
 
 export const dynamic = "force-dynamic";
 
 const publicKey = createPublicKey(WORKER_PUBLIC_KEY);
+const TYPES = ["video/mp4", "image/jpeg", "image/png"];
+const MAX = 300 * 1024 * 1024;
+
+// Vercel names these after the store's env prefix (BLOB_, DB_, DB1_...), so match by value shape.
+function envLike(suffix: string, valuePrefix: string) {
+  const hit = Object.entries(process.env).find(([k, v]) => k.endsWith(suffix) && v?.startsWith(valuePrefix));
+  return hit?.[1];
+}
+const rwToken = () => process.env.BLOB_READ_WRITE_TOKEN ?? envLike("_READ_WRITE_TOKEN", "vercel_blob_rw_");
+const storeId = () => process.env.BLOB_STORE_ID ?? envLike("_STORE_ID", "store_");
 
 function workerSigned(pathname: string, clientPayload: string | null) {
   try {
@@ -17,20 +28,39 @@ function workerSigned(pathname: string, clientPayload: string | null) {
   }
 }
 
+function guard(pathname: string, clientPayload: string | null) {
+  if (!pathname.startsWith("studio/") || !workerSigned(pathname, clientPayload)) throw new Error("Not allowed");
+}
+
 export async function POST(request: Request) {
-  const body = (await request.json()) as HandleUploadBody;
+  const body = (await request.json()) as HandleUploadBody | HandleUploadPresignedBody;
   try {
+    if (body.type === "blob.generate-presigned-url") {
+      const json = await handleUploadPresigned({
+        body,
+        request,
+        getSignedToken: async (pathname, clientPayload) => {
+          guard(pathname, clientPayload);
+          const token = await issueSignedToken({
+            storeId: storeId(),
+            token: storeId() ? undefined : rwToken(),
+            pathname,
+            operations: ["put"],
+            allowedContentTypes: TYPES,
+            maximumSizeInBytes: MAX,
+          });
+          return { token, urlOptions: { allowedContentTypes: TYPES, maximumSizeInBytes: MAX } };
+        },
+      });
+      return NextResponse.json(json);
+    }
     const json = await handleUpload({
-      body,
+      body: body as HandleUploadBody,
       request,
-      token: process.env.BLOB_READ_WRITE_TOKEN ?? process.env.DB_READ_WRITE_TOKEN,
+      token: rwToken(),
       onBeforeGenerateToken: async (pathname, clientPayload) => {
-        if (!pathname.startsWith("studio/") || !workerSigned(pathname, clientPayload)) throw new Error("Not allowed");
-        return {
-          allowedContentTypes: ["video/mp4", "image/jpeg", "image/png"],
-          maximumSizeInBytes: 300 * 1024 * 1024,
-          addRandomSuffix: true,
-        };
+        guard(pathname, clientPayload);
+        return { allowedContentTypes: TYPES, maximumSizeInBytes: MAX, addRandomSuffix: true };
       },
       onUploadCompleted: async () => {},
     });
