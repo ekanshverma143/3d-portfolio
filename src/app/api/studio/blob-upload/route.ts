@@ -39,6 +39,8 @@ export async function POST(request: Request) {
       const json = await handleUploadPresigned({
         body,
         request,
+        // Only verifies upload-completed callbacks, which are never requested here.
+        webhookPublicKey: process.env.BLOB_WEBHOOK_PUBLIC_KEY ?? "unused",
         getSignedToken: async (pathname, clientPayload) => {
           guard(pathname, clientPayload);
           const token = await issueSignedToken({
