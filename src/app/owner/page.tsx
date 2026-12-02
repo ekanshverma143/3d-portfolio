@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
+import { OwnerTabs } from "@/components/owner/owner-tabs";
 import { ViewsChart } from "@/components/owner/views-chart";
 import { Container } from "@/components/ui";
 import { projects } from "@/content/projects";
@@ -186,8 +187,8 @@ export default async function OwnerPage({ searchParams }: { searchParams: Promis
     <Container className="pt-28 pb-24 sm:pt-32">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Private</p>
-          <h1 className="mt-2 text-3xl font-medium tracking-tight sm:text-4xl">Visitors</h1>
+          <OwnerTabs active="visitors" />
+          <h1 className="mt-4 text-3xl font-medium tracking-tight sm:text-4xl">Visitors</h1>
         </div>
         <div className="flex items-center gap-2">
           <nav aria-label="Range" className="flex rounded-full border border-line-strong p-1 text-sm">

@@ -1,0 +1,3 @@
+export const WORKER_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAK5bVtjWgj7BpEdXAPWP3Gq/5hQiOFOGss8f786eoR5g=
+-----END PUBLIC KEY-----`;
