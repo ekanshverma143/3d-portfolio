@@ -129,3 +129,61 @@ export async function exchangeInstagramCode(code: string, redirectUri: string) {
   await saveSecrets({ igToken: token, igUserId: String(me.user_id ?? short.user_id ?? ""), igUsername: me.username ?? "", igTokenAt: Date.now() });
   return me.username ?? "connected";
 }
+
+export async function refreshStats(videos: Video[]) {
+  const stale = videos.filter((v) => v.status === "published" && (!v.stats || Date.now() - v.stats.at > 20 * 60_000));
+  if (!stale.length) return videos;
+  const secrets = await getSecrets();
+
+  const yt = new Map<string, { views: number; likes: number; comments: number }>();
+  const ytIds = stale.map((v) => v.youtube?.videoId).filter((x): x is string => Boolean(x));
+  if (ytIds.length && secrets.ytRefreshToken) {
+    try {
+      const { accessToken } = await youtubeAccessToken();
+      const res = (await (
+        await fetch(`https://www.googleapis.com/youtube/v3/videos?part=statistics&id=${ytIds.slice(0, 50).join(",")}`, {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        })
+      ).json()) as { items?: Array<{ id: string; statistics?: Record<string, string> }> };
+      for (const it of res.items ?? []) {
+        const s = it.statistics ?? {};
+        yt.set(it.id, { views: Number(s.viewCount ?? 0), likes: Number(s.likeCount ?? 0), comments: Number(s.commentCount ?? 0) });
+      }
+    } catch {}
+  }
+
+  for (const v of stale) {
+    const next: NonNullable<Video["stats"]> = { ...(v.stats ?? {}), at: Date.now() };
+    if (v.youtube && yt.has(v.youtube.videoId)) next.yt = yt.get(v.youtube.videoId);
+    if (v.instagram?.mediaId && secrets.igToken) {
+      try {
+        const r = (await (
+          await fetch(`${IG}/${v.instagram.mediaId}/insights?metric=views,likes,comments,shares&access_token=${secrets.igToken}`)
+        ).json()) as { data?: Array<{ name: string; values?: Array<{ value: number }>; total_value?: { value: number } }> };
+        const get = (n: string) => {
+          const m = r.data?.find((d) => d.name === n);
+          return Number(m?.total_value?.value ?? m?.values?.[0]?.value ?? 0);
+        };
+        if (r.data) next.ig = { views: get("views"), likes: get("likes"), comments: get("comments"), shares: get("shares") };
+      } catch {}
+    }
+    v.stats = next;
+    await saveVideo(v);
+  }
+  return videos;
+}
+
+export async function approve(video: Video) {
+  const s = await getSecrets();
+  const done: string[] = [];
+  if (!s.ytRefreshToken && !s.igToken) throw new Error("Connect YouTube or Instagram first.");
+  if (s.ytRefreshToken && !video.youtube) {
+    await publishYouTube(video, "now");
+    done.push("YouTube");
+  }
+  if (s.igToken && !video.instagram) {
+    await startInstagram(video);
+    done.push("Instagram");
+  }
+  return done;
+}

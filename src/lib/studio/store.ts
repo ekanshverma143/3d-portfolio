@@ -295,6 +295,7 @@ export type Video = {
   status: "review" | "published" | "discarded";
   youtube?: { videoId: string; url: string; publishAt?: string; at: number };
   instagram?: { containerId?: string; mediaId?: string; permalink?: string; state: "processing" | "published" | "failed"; at: number; error?: string };
+  stats?: { yt?: { views: number; likes: number; comments: number }; ig?: { views: number; likes: number; comments: number; shares: number }; at: number };
   error?: string;
 };
 

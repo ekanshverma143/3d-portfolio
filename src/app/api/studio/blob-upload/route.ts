@@ -23,6 +23,7 @@ export async function POST(request: Request) {
     const json = await handleUpload({
       body,
       request,
+      token: process.env.BLOB_READ_WRITE_TOKEN ?? process.env.DB_READ_WRITE_TOKEN,
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         if (!pathname.startsWith("studio/") || !workerSigned(pathname, clientPayload)) throw new Error("Not allowed");
         return {

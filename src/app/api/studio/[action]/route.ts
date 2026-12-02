@@ -18,7 +18,7 @@ import {
   saveSettings,
   saveVideo,
 } from "@/lib/studio/store";
-import { checkInstagram, exchangeInstagramCode, publishYouTube, startInstagram } from "@/lib/studio/publish";
+import { approve, checkInstagram, exchangeInstagramCode, publishYouTube, startInstagram } from "@/lib/studio/publish";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -139,6 +139,12 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ act
           video.description = str("description").slice(0, 4900);
           await saveVideo(video);
           return back(req, "Saved.");
+        }
+        if (doIt === "approve") {
+          const done = await approve(video);
+          const fresh = (await getVideo(video.id)) ?? video;
+          await saveVideo({ ...fresh, status: "published" });
+          return back(req, `Published to ${done.join(" and ")}.`);
         }
         if (doIt === "discard") {
           await saveVideo({ ...video, status: "discarded" });
