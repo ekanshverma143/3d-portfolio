@@ -85,7 +85,7 @@ function publicize(text: string): string {
     .replaceAll("GoodSpace Autopilot", "Autopilot")
     .replaceAll("GoodSpace's", "the company's")
     .replaceAll("GoodSpace AI", PUBLIC_EMPLOYER)
-    .replaceAll("Claude Managed Agents", "managed agent platforms")
+    .replaceAll("Claude Managed Agents", "Managed agent platforms")
     .replaceAll("Claude", "LLM agents");
 }
 
