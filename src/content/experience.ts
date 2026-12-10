@@ -73,10 +73,10 @@ export const skills: Array<{ group: string; items: string[] }> = [
   { group: "Cloud and tools", items: ["AWS (Bedrock, SES, S3, ECR, Transcribe)", "GCP", "Vercel", "Docker", "GitHub Actions", "Git"] },
 ];
 
-// Public copy. The site never names the current employer or the model vendor:
-// he asked for neither to appear on public pages. The resume page keeps the
-// original wording, so it reads `roles` and `skills`; every other page reads
-// the projections below.
+// Public copy. The site never names the current employer, so every page other
+// than the resume reads these projections. Tool and stack names stay as they
+// are: Claude is the real tool and naming it is fine. The resume page keeps the
+// original wording and reads `roles` and `skills`.
 const CURRENT_EMPLOYER = "GoodSpace AI";
 const PUBLIC_EMPLOYER = "AI hiring platform";
 
@@ -84,9 +84,7 @@ function publicize(text: string): string {
   return text
     .replaceAll("GoodSpace Autopilot", "Autopilot")
     .replaceAll("GoodSpace's", "the company's")
-    .replaceAll("GoodSpace AI", PUBLIC_EMPLOYER)
-    .replaceAll("Claude Managed Agents", "Managed agent platforms")
-    .replaceAll("Claude", "LLM agents");
+    .replaceAll("GoodSpace AI", PUBLIC_EMPLOYER);
 }
 
 export const publicRoles: Role[] = roles.map((r) => {

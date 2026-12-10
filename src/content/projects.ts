@@ -27,7 +27,7 @@ export const projects: Project[] = [
     featured: true,
     summary:
       "An AI recruiting agent that runs a client hiring mandate end to end, from job description to invoice, with real tools, an approval gate on every write and a headless driver that needs no browser open.",
-    stack: ["Managed agent platforms", "Tool calling", "Node.js", "MySQL", "MongoDB", "Redis", "BullMQ", "React"],
+    stack: ["Claude Managed Agents", "Tool calling", "Node.js", "MySQL", "MongoDB", "Redis", "BullMQ", "React"],
     metrics: [
       { value: "42", label: "custom tools, each scoped to its operator" },
       { value: "7", label: "pipeline stages driven without a human" },
@@ -265,7 +265,7 @@ export const projects: Project[] = [
     period: "Oct to Nov 2026",
     summary:
       "The model returns sourced company facts and code computes the score. A router then assigns qualified leads to reps who are in the office, with accept-or-reassign.",
-    stack: ["LLM agents", "Web search tools", "BullMQ", "Node.js", "MySQL"],
+    stack: ["Claude", "Web search tools", "BullMQ", "Node.js", "MySQL"],
   },
   {
     slug: "dashboard-performance",
