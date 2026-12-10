@@ -1,4 +1,4 @@
-import { education, roles, skills } from "@/content/experience";
+import { education, publicRoles, publicSkills } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
 import { getAllPosts } from "@/lib/blog";
@@ -10,7 +10,7 @@ export function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    `> ${site.name} is a software engineer based in ${site.location}, building agentic AI systems, realtime voice AI, semantic search and full-stack products. He is a Software Development Engineer at GoodSpace AI and a graduate of NIT Hamirpur.`,
+    `> ${site.name} is a software engineer based in ${site.location}, building agentic AI systems, realtime voice AI, semantic search and full-stack products. He builds the AI systems behind hiring at an AI hiring platform and is a graduate of NIT Hamirpur.`,
     "",
     `- Website: ${site.url}`,
     `- GitHub: ${site.links.github}`,
@@ -19,7 +19,7 @@ export function GET() {
     `- Resume (PDF): ${site.url}${site.resume}`,
     "",
     "## Experience",
-    ...roles.map((r) => `- ${r.title}, ${r.company} (${r.location}), ${r.start} to ${r.end}: ${r.summary}`),
+    ...publicRoles.map((r) => `- ${r.title}, ${r.company} (${r.location}), ${r.start} to ${r.end}: ${r.summary}`),
     `- ${education.degree}, ${education.school}, ${education.period}`,
     "",
     "## Case studies",
@@ -34,7 +34,7 @@ export function GET() {
     ...posts.map((p) => `- [${p.title}](${site.url}/blog/${p.id}): ${p.description}`),
     "",
     "## Skills",
-    ...skills.map((s) => `- ${s.group}: ${s.items.join(", ")}`),
+    ...publicSkills.map((s) => `- ${s.group}: ${s.items.join(", ")}`),
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

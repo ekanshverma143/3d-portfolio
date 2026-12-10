@@ -22,12 +22,12 @@ export const projects: Project[] = [
     slug: "mandate-assistant",
     title: "Mandate Assistant",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "Oct to Nov 2026",
     featured: true,
     summary:
       "An AI recruiting agent that runs a client hiring mandate end to end, from job description to invoice, with real tools, an approval gate on every write and a headless driver that needs no browser open.",
-    stack: ["Claude Managed Agents", "Tool calling", "Node.js", "MySQL", "MongoDB", "Redis", "BullMQ", "React"],
+    stack: ["Managed agent platforms", "Tool calling", "Node.js", "MySQL", "MongoDB", "Redis", "BullMQ", "React"],
     metrics: [
       { value: "42", label: "custom tools, each scoped to its operator" },
       { value: "7", label: "pipeline stages driven without a human" },
@@ -72,10 +72,10 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "goodspace-autopilot",
-    title: "GoodSpace Autopilot",
+    slug: "autopilot",
+    title: "Autopilot",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "2026",
     featured: true,
     summary:
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     slug: "realtime-voice-interviewer",
     title: "Realtime voice interviewer",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "Aug to Sep 2026",
     featured: true,
     summary:
@@ -173,7 +173,7 @@ export const projects: Project[] = [
     slug: "goodex-semantic-search",
     title: "GOODex",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "Feb to Oct 2026",
     featured: true,
     summary:
@@ -212,11 +212,11 @@ export const projects: Project[] = [
     slug: "gold-premium-plans",
     title: "Gold: premium plans on Razorpay",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "May to Jul 2026",
     featured: true,
     summary:
-      "Rebuilt GoodSpace's premium plans on Razorpay: a legacy multi-plan catalog collapsed into one Gold product with 1, 3 and 6 month terms, a 7-day free trial, payment attribution on every surface and a fix for a silent renewal outage.",
+      "Rebuilt the company's premium plans on Razorpay: a legacy multi-plan catalog collapsed into one Gold product with 1, 3 and 6 month terms, a 7-day free trial, payment attribution on every surface and a fix for a silent renewal outage.",
     stack: ["Razorpay Subscriptions", "Webhooks", "Node.js", "MySQL", "Next.js", "Flutter"],
     metrics: [
       { value: "1", label: "Gold product replacing a catalog of legacy plans" },
@@ -261,17 +261,17 @@ export const projects: Project[] = [
     slug: "lead-qualification",
     title: "LLM lead qualification and routing",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "Oct to Nov 2026",
     summary:
       "The model returns sourced company facts and code computes the score. A router then assigns qualified leads to reps who are in the office, with accept-or-reassign.",
-    stack: ["Claude", "Web search tools", "BullMQ", "Node.js", "MySQL"],
+    stack: ["LLM agents", "Web search tools", "BullMQ", "Node.js", "MySQL"],
   },
   {
     slug: "dashboard-performance",
     title: "Dashboards that stopped overloading their database",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "Oct 2026",
     summary:
       "A Redis single-flight cache and per-request MySQL query budgets, so concurrent misses share one 15 to 20 second aggregation and no query starts after the client has gone.",
@@ -281,7 +281,7 @@ export const projects: Project[] = [
     slug: "whatsapp-cloud-api",
     title: "WhatsApp on Meta's Cloud API",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "Oct 2026",
     summary:
       "Moved WhatsApp off a third-party provider onto Meta's Cloud API, with signed webhooks into a Kafka consumer, real per-message costs, template health and a self-hosted team inbox.",
@@ -291,7 +291,7 @@ export const projects: Project[] = [
     slug: "goodness-score",
     title: "Goodness Score v2",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "May to Jul 2026",
     summary:
       "Co-built a behavioural assessment with AI scoring, peer validation, shareable certificates and a video pledge transcoded to H.264 off the request path.",
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     slug: "audit-trail-backfill",
     title: "An audit trail, recovered",
     kind: "work",
-    org: "GoodSpace AI",
+    org: "AI hiring platform",
     period: "Aug 2026",
     summary:
       "Recovered admin change history from before the audit trail existed by replaying MongoDB's oplog. Unknown actors are recorded as null, never guessed. Idempotent and dry-run by default.",

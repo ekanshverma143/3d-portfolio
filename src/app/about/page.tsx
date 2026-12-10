@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink, Container, JsonLd, PageHeader } from "@/components/ui";
-import { skills } from "@/content/experience";
+import { publicSkills } from "@/content/experience";
 import { personSchema } from "@/content/person";
 import { site } from "@/content/site";
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
           </p>
           <p>
             My first job was frontend work on industrial AI products at Tecnod8.ai, where I ended up leading the frontend
-            team for clients like DENSO and Maruti Suzuki. Today I&apos;m an SDE at GoodSpace AI, where I build the agents
+            team for clients like DENSO and Maruti Suzuki. Today I&apos;m an SDE at an AI hiring platform, where I build the agents
             behind hiring: one that runs a recruiting mandate from job description to invoice, Autopilot, which applies to
             jobs on a member&apos;s behalf, a realtime voice interviewer, and the semantic search recruiters use to find
             people. I also rebuilt our premium Gold plans on Razorpay.
@@ -90,7 +90,7 @@ export default function AboutPage() {
         <p className="eyebrow">Toolbox</p>
         <h2 className="mt-3 text-3xl font-medium tracking-[-0.03em]">What I work with</h2>
         <dl className="mt-10 grid border-t border-line sm:grid-cols-2 lg:grid-cols-3">
-          {skills.map((s) => (
+          {publicSkills.map((s) => (
             <div key={s.group} className="border-b border-line py-6 sm:pr-8">
               <dt className="font-mono text-xs text-faint">{s.group}</dt>
               <dd className="mt-3 leading-relaxed text-fg">{s.items.join(", ")}</dd>

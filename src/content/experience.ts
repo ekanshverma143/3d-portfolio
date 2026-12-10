@@ -72,3 +72,33 @@ export const skills: Array<{ group: string; items: string[] }> = [
   { group: "Integrations", items: ["Razorpay", "Meta WhatsApp Cloud API", "Chatwoot", "Resend", "AWS SES", "Gmail API", "Google Meet and Calendar", "Slack"] },
   { group: "Cloud and tools", items: ["AWS (Bedrock, SES, S3, ECR, Transcribe)", "GCP", "Vercel", "Docker", "GitHub Actions", "Git"] },
 ];
+
+// Public copy. The site never names the current employer or the model vendor:
+// he asked for neither to appear on public pages. The resume page keeps the
+// original wording, so it reads `roles` and `skills`; every other page reads
+// the projections below.
+const CURRENT_EMPLOYER = "GoodSpace AI";
+const PUBLIC_EMPLOYER = "AI hiring platform";
+
+function publicize(text: string): string {
+  return text
+    .replaceAll("GoodSpace Autopilot", "Autopilot")
+    .replaceAll("GoodSpace's", "the company's")
+    .replaceAll("GoodSpace AI", PUBLIC_EMPLOYER)
+    .replaceAll("Claude Managed Agents", "managed agent platforms")
+    .replaceAll("Claude", "LLM agents");
+}
+
+export const publicRoles: Role[] = roles.map((r) => {
+  const current = r.company === CURRENT_EMPLOYER;
+  return {
+    ...r,
+    company: current ? PUBLIC_EMPLOYER : r.company,
+    url: current ? undefined : r.url,
+    summary: publicize(r.summary),
+    points: r.points.map(publicize),
+    stack: r.stack.map(publicize),
+  };
+});
+
+export const publicSkills = skills.map((s) => ({ ...s, items: s.items.map(publicize) }));

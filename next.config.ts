@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/resume.pdf", destination: "/Ekansh_Verma_Resume.pdf", permanent: true },
+      // The Autopilot case study used to carry the employer name in its URL.
+      { source: "/projects/goodspace-autopilot", destination: "/projects/autopilot", permanent: true },
       ...legacyBlogRedirects(),
     ];
   },

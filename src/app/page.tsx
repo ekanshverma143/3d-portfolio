@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HeroCanvas } from "@/components/hero/hero-canvas";
 import { FeaturedCard } from "@/components/project-card";
 import { Arrow, ButtonLink, Container, JsonLd, SectionHeading } from "@/components/ui";
-import { education, roles } from "@/content/experience";
+import { education, publicRoles } from "@/content/experience";
 import { projects } from "@/content/projects";
 import { personSchema } from "@/content/person";
 import { site } from "@/content/site";
@@ -59,7 +59,7 @@ export default function Home() {
               </ButtonLink>
             </div>
             <p className="rise mt-14 font-mono text-xs text-faint [animation-delay:320ms]">
-              SDE 1 at GoodSpace AI · {site.location}
+              Software engineer at an AI hiring platform · {site.location}
             </p>
           </div>
         </Container>
@@ -92,7 +92,7 @@ export default function Home() {
       <Container className="pb-28">
         <SectionHeading eyebrow="Experience" title="Where I've worked" action={{ href: "/experience", label: "Full experience" }} />
         <ul className="mt-10 border-t border-line">
-          {roles.map((r) => (
+          {publicRoles.map((r) => (
             <li key={r.company} className="grid gap-2 border-b border-line py-7 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-8">
               <div>
                 <p className="text-xl font-medium tracking-tight">

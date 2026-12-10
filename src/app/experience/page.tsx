@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Container, PageHeader, Tag } from "@/components/ui";
-import { education, leadership, roles } from "@/content/experience";
+import { education, leadership, publicRoles } from "@/content/experience";
 
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Ekansh Verma's experience: SDE 1 at GoodSpace AI building agentic recruiting systems, and frontend team lead at Tecnod8.ai. B.Tech from NIT Hamirpur.",
+    "Ekansh Verma's experience: building agentic recruiting systems at an AI hiring platform, and frontend team lead at Tecnod8.ai. B.Tech from NIT Hamirpur.",
   alternates: { canonical: "/experience" },
 };
 
@@ -23,7 +23,7 @@ export default function ExperiencePage() {
       />
       <Container className="pb-28">
         <ol className="border-t border-line">
-          {roles.map((r) => (
+          {publicRoles.map((r) => (
             <li key={r.company} className="grid gap-8 border-b border-line py-14 lg:grid-cols-[16rem_1fr] lg:gap-16">
               <div>
                 <p className="font-mono text-xs text-faint">

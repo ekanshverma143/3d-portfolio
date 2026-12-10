@@ -34,7 +34,7 @@ export default function ProjectsPage() {
           ))}
         </div>
 
-        <p className="eyebrow mt-24">More at GoodSpace AI</p>
+        <p className="eyebrow mt-24">More work</p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {work.map((p) => (
             <CompactCard key={p.slug} project={p} />

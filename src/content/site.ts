@@ -5,7 +5,7 @@ export const site = {
   role: "Software Development Engineer",
   tagline: "Full-stack and AI systems",
   description:
-    "Ekansh Verma is a software engineer in Noida, India, building agentic AI systems, semantic search and full-stack products. SDE 1 at GoodSpace AI.",
+    "Ekansh Verma is a software engineer in Noida, India, building agentic AI systems, semantic search and full-stack products. He builds the AI systems behind hiring.",
   location: "Noida, India",
   email: "ekanshverma143@gmail.com",
   resume: "/Ekansh_Verma_Resume.pdf",

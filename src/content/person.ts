@@ -14,7 +14,6 @@ export const personSchema = {
   email: `mailto:${site.email}`,
   jobTitle: site.role,
   description: site.description,
-  worksFor: { "@type": "Organization", name: "GoodSpace AI", url: "https://goodspace.ai" },
   alumniOf: [
     { "@type": "CollegeOrUniversity", name: education.school, sameAs: "https://nith.ac.in" },
     { "@type": "Organization", name: "Tecnod8.ai" },
