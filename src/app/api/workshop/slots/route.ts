@@ -6,11 +6,14 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const settings = await loadSettings();
-  const { slots, error } = await availableSlots(settings);
+  const calendar = calendarConfigured(settings);
+  const { slots, error } = calendar
+    ? await availableSlots(settings)
+    : { slots: [], error: "calendar-not-configured" as const };
   return NextResponse.json(
     {
       slots,
-      calendar: calendarConfigured(settings),
+      calendar,
       payments: paymentConfigured(settings),
       error: error ?? null,
     },

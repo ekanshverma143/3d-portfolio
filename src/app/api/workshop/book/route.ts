@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { workshop } from "@/content/workshop";
 import { addBooking, bookingId, releaseSlot, reserveSlot } from "@/lib/workshop/bookings";
 import { availableSlots, slotStillOpen } from "@/lib/workshop/slots";
-import { loadSettings, paymentConfigured } from "@/lib/workshop/settings";
+import { loadSettings, calendarConfigured, paymentConfigured } from "@/lib/workshop/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +18,9 @@ const clean = (value: unknown, max: number) => String(value ?? "").trim().replac
 
 export async function POST(req: NextRequest) {
   const settings = await loadSettings();
+  if (!calendarConfigured(settings)) {
+    return NextResponse.json({ error: "Times are not open yet." }, { status: 503 });
+  }
   if (!paymentConfigured(settings)) {
     return NextResponse.json({ error: "Payments are not open yet." }, { status: 503 });
   }
