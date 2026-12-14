@@ -103,3 +103,14 @@ export async function releaseSlot(start: number): Promise<void> {
     // ignore
   }
 }
+
+/** Owner cancels a booking: the record stays for the history, the slot frees up. */
+export async function cancelBooking(id: string): Promise<{ ok: boolean; start?: number }> {
+  const { bookings } = await loadBookings();
+  const booking = bookings.find((b) => b.id === id);
+  if (!booking) return { ok: false };
+  const res = await updateBooking(id, { status: "cancelled" });
+  if (!res.ok) return { ok: false };
+  await releaseSlot(booking.start);
+  return { ok: true, start: booking.start };
+}

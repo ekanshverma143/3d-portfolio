@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { OwnerTabs } from "@/components/owner/owner-tabs";
+import { CancelButton } from "@/components/workshop/cancel-button";
 import { Container } from "@/components/ui";
 import { site } from "@/content/site";
 import { OWNER_COOKIE, TZ, verifySession } from "@/lib/analytics/server";
@@ -78,6 +79,7 @@ export default async function OwnerWorkshopPage() {
                 <th className="px-4 py-3 font-normal">WhatsApp</th>
                 <th className="px-4 py-3 font-normal">Working on</th>
                 <th className="px-4 py-3 text-right font-normal">Status</th>
+                <th className="px-4 py-3 text-right font-normal">Free the slot</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -96,6 +98,9 @@ export default async function OwnerWorkshopPage() {
                     <span className={b.status === "paid" ? "text-[#7fd1a3]" : "text-signal"}>
                       {b.status === "paid" ? `₹${b.amount.toLocaleString("en-IN")} paid` : "unpaid hold"}
                     </span>
+                  </td>
+                  <td className="px-4 py-3 text-right">
+                    <CancelButton id={b.id} label={b.name} />
                   </td>
                 </tr>
               ))}
