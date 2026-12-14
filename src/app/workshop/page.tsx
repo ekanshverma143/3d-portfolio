@@ -1,22 +1,18 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui";
-import {
-  EvalsArtifact,
-  RepoArtifact,
-  RunArtifact,
-  TicketArtifact,
-} from "@/components/workshop/artifacts";
-import { SignupForm } from "@/components/workshop/signup-form";
+import { EvalsArtifact, RepoArtifact, RunArtifact, TicketArtifact } from "@/components/workshop/artifacts";
+import { Booking } from "@/components/workshop/booking";
 import { site } from "@/content/site";
 import { workshop } from "@/content/workshop";
-import { loadSignups } from "@/lib/workshop/store";
+import { availableSlots } from "@/lib/workshop/slots";
+import { calendarConfigured, loadSettings, paymentConfigured } from "@/lib/workshop/settings";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Workshop: build an AI agent that survives production",
   description:
-    "A two hour live workshop where you build one AI agent end to end: the tool layer, approvals, retries, a budget cap and the evals that let it run unattended. Twenty seats, 250 rupees once they fill.",
+    "A two hour one to one session where you build one AI agent end to end: the tool layer, approvals, retries, a budget cap and the evals that let it run unattended. Pick a time from my calendar.",
   alternates: { canonical: "/workshop" },
 };
 
@@ -28,62 +24,63 @@ const label = `font-mono text-[11px] uppercase tracking-[0.16em] ${faint}`;
 
 const steps = [
   {
-    t: "Register free",
-    b: "Your name, an email and a WhatsApp number if you want one. Nothing to pay today.",
+    t: "Pick a slot",
+    b: "Real openings in my calendar, two hours each, evenings after seven and weekends. If it is not on this page, I am not free.",
   },
   {
-    t: "At twenty, I message you",
-    b: `When the ${workshop.seats} seats are in, everyone gets the date and the fee. If the date does not work, you drop out with nothing lost.`,
+    t: "Pay ₹2,000",
+    b: "Razorpay. The slot is held the moment the payment clears, and it is gone from this page for everyone else.",
   },
   {
-    t: "Pay to hold the seat",
-    b: `₹${workshop.price} on Razorpay, then the joining link and the starter repo. That is the only payment step.`,
+    t: "Get the invite",
+    b: "The session goes on my calendar with you on it, and you get a calendar file for yours. I send the joining link the same day.",
   },
 ];
 
 export default async function WorkshopPage() {
-  const { signups } = await loadSignups();
-  const taken = Math.min(signups.length, workshop.seats);
-  const full = taken >= workshop.seats;
-  const left = Math.max(workshop.seats - taken, 0);
-  const pct = Math.round((taken / workshop.seats) * 100);
+  const settings = await loadSettings();
+  const { slots, error } = await availableSlots(settings);
 
   return (
     <div className="min-h-dvh bg-[#f7f4ec] text-[#16150f]">
-      <section className="pt-28 pb-14 sm:pt-36 sm:pb-16">
+      <section className="pt-28 pb-12 sm:pt-36 sm:pb-14">
         <Container>
-          <p className={label}>Workshop · two hours · live</p>
-          <h1 className="mt-6 max-w-4xl text-[2.6rem] leading-[0.98] font-medium tracking-[-0.045em] text-balance sm:text-[4.25rem]">
-            Build an AI agent that survives production
-          </h1>
-          <p className={`mt-6 max-w-xl text-lg leading-relaxed ${body}`}>
-            Two hours. You leave with a working agent, the repo it lives in, and the evidence that it behaves.
-          </p>
-
-          <div className="mt-9 flex max-w-3xl flex-col gap-6 rounded-2xl border border-[#ddd6c6] bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <div>
-              <p className={label}>Seats</p>
-              <p className="mt-2 flex items-baseline gap-2">
-                <span className="text-4xl font-medium tracking-tight tabular-nums">{left}</span>
-                <span className={`text-sm ${faint}`}>of {workshop.seats} left</span>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start lg:gap-16">
+            <div className="min-w-0">
+              <p className={label}>Workshop · one to one · two hours</p>
+              <h1 className="mt-6 max-w-3xl text-[2.6rem] leading-[0.98] font-medium tracking-[-0.045em] text-balance sm:text-[4rem]">
+                Build an AI agent that survives production
+              </h1>
+              <p className={`mt-6 max-w-xl text-lg leading-relaxed ${body}`}>
+                Two hours, one person, your agent. You leave with it running, the repo it lives in, and the evidence that
+                it behaves.
               </p>
-              <div className="mt-3 h-1 w-40 overflow-hidden rounded-full bg-[#e8e2d4]">
-                <div className="h-full rounded-full bg-[#b8431f] transition-all" style={{ width: `${pct}%` }} />
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href="#book"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16150f] px-6 py-3.5 text-sm font-medium text-[#f7f4ec] transition-colors hover:bg-[#b8431f]"
+                >
+                  Pick a time
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden className="size-3.5">
+                    <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </a>
+                <p className={`text-sm ${faint}`}>
+                  <span className={`font-medium ${ink}`}>₹{workshop.price}</span> for two hours, one person
+                </p>
               </div>
             </div>
-            <a
-              href="#register"
-              className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16150f] px-6 py-3.5 text-sm font-medium text-[#f7f4ec] transition-colors hover:bg-[#b8431f]"
-            >
-              {full ? "Join the waitlist" : "Register free"}
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden className="size-3.5">
-                <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+
+            <div id="book" className="scroll-mt-24">
+              <Booking
+                slots={slots}
+                calendar={calendarConfigured(settings)}
+                payments={paymentConfigured(settings)}
+                price={workshop.price}
+                error={error}
+              />
+            </div>
           </div>
-          <p className={`mt-3 text-xs ${faint}`}>
-            Free to register. ₹{workshop.price} once the {workshop.seats} seats fill, and the date goes out with it.
-          </p>
         </Container>
       </section>
 
@@ -114,11 +111,14 @@ export default async function WorkshopPage() {
             </h2>
             <div className={`mt-5 max-w-2xl space-y-4 text-[17px] leading-[1.75] ${body}`}>
               <p>
-                It reads a support email, looks up the customer, drafts a reply and files a ticket in the tracker.
-                Simple enough to finish in two hours, real enough that every way it can go wrong is a problem you will
-                meet at work.
+                It reads a support email, looks up the customer, drafts a reply and files a ticket in the tracker. Simple
+                enough to finish in two hours, real enough that every way it can go wrong is a problem you will meet at
+                work.
               </p>
-              <p>Then we spend the rest of the session making it safe to leave running. That part is the session.</p>
+              <p>
+                If you already have an agent, we work on yours instead. Then we spend the rest of the session making it
+                safe to leave running. That part is the session.
+              </p>
             </div>
             <dl className={`mt-10 grid gap-x-12 gap-y-7 border-t ${rule} pt-9 sm:grid-cols-2`}>
               {workshop.outcomes.map((o) => (
@@ -205,7 +205,7 @@ export default async function WorkshopPage() {
       <section className={`border-t ${rule} py-16 sm:py-20`}>
         <Container>
           <div className="max-w-4xl">
-            <p className={label}>Paying</p>
+            <p className={label}>Booking</p>
             <h2 className="mt-3 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">How it works</h2>
             <ol className={`mt-8 divide-y ${rule} border-y ${rule}`}>
               {steps.map((s, i) => (
@@ -218,10 +218,6 @@ export default async function WorkshopPage() {
                 </li>
               ))}
             </ol>
-            <p className={`mt-6 max-w-2xl text-sm leading-relaxed ${body}`}>
-              I priced the first one at ₹{workshop.price} on purpose. I would rather have twenty people building in the
-              room than five people paying. If it works, the next one costs more.
-            </p>
           </div>
         </Container>
       </section>
@@ -230,7 +226,7 @@ export default async function WorkshopPage() {
         <Container>
           <div className="max-w-4xl">
             <p className={label}>Questions</p>
-            <h2 className="mt-3 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">Before you register</h2>
+            <h2 className="mt-3 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">Before you book</h2>
             <dl className={`mt-8 max-w-3xl divide-y ${rule} border-y ${rule}`}>
               {workshop.faqs.map((f) => (
                 <div key={f.q} className="py-5">
@@ -239,26 +235,7 @@ export default async function WorkshopPage() {
                 </div>
               ))}
             </dl>
-          </div>
-        </Container>
-      </section>
-
-      <section id="register" className={`scroll-mt-20 border-t ${rule} py-16 sm:py-20`}>
-        <Container>
-          <div className="max-w-3xl">
-            <p className={label}>Register</p>
-            <h2 className="mt-3 text-3xl font-medium tracking-[-0.03em] sm:text-4xl">
-              {full ? "The twenty are in. Join the waitlist" : "Take one of the twenty"}
-            </h2>
-            <p className={`mt-3 max-w-2xl text-sm leading-relaxed ${body}`}>
-              {full
-                ? "The first session is full. Register and you get the next one before it goes out anywhere else."
-                : "Free to register, and it holds your place. I only ask for the fee once the seats are filled and the date is set."}
-            </p>
-            <div className="mt-8">
-              <SignupForm seats={workshop.seats} taken={taken} />
-            </div>
-            <p className={`mt-6 text-sm ${body}`}>
+            <p className={`mt-8 text-sm ${body}`}>
               Anything else, email{" "}
               <a href={`mailto:${site.email}?subject=Workshop`} className="text-[#16150f] underline decoration-[#b8431f] underline-offset-3">
                 {site.email}

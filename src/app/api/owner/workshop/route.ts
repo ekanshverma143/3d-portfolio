@@ -1,28 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { OWNER_COOKIE, TZ, verifySession } from "@/lib/analytics/server";
-import { loadSignups } from "@/lib/workshop/store";
+import { loadBookings } from "@/lib/workshop/bookings";
 
 export const dynamic = "force-dynamic";
 
-const cell = (value: string) => `"${String(value).replace(/"/g, '""')}"`;
+const cell = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`;
 
 export async function GET(req: NextRequest) {
   if (!verifySession(req.cookies.get(OWNER_COOKIE)?.value)) {
     return NextResponse.json({ error: "Not signed in." }, { status: 401 });
   }
 
-  const { signups } = await loadSignups();
-  const rows = [...signups].reverse();
+  const { bookings } = await loadBookings();
+  const rows = [...bookings].sort((a, b) => a.start - b.start);
   const csv = [
-    ["name", "email", "whatsapp", "building", "registered_at", "waitlist"].map(cell).join(","),
-    ...rows.map((s) =>
+    ["slot", "name", "email", "whatsapp", "working_on", "amount", "status", "payment_id", "booked_at"].map(cell).join(","),
+    ...rows.map((b) =>
       [
-        s.name,
-        s.email,
-        s.whatsapp,
-        s.stack,
-        new Date(s.at).toLocaleString("en-IN", { timeZone: TZ, dateStyle: "short", timeStyle: "short" }),
-        s.waitlist ? "yes" : "no",
+        new Date(b.start).toLocaleString("en-IN", { timeZone: TZ, dateStyle: "short", timeStyle: "short" }),
+        b.name,
+        b.email,
+        b.whatsapp,
+        b.focus,
+        b.amount,
+        b.status,
+        b.paymentId ?? "",
+        new Date(b.at).toLocaleString("en-IN", { timeZone: TZ, dateStyle: "short", timeStyle: "short" }),
       ]
         .map(cell)
         .join(","),
@@ -32,7 +35,7 @@ export async function GET(req: NextRequest) {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": 'attachment; filename="workshop-registrations.csv"',
+      "Content-Disposition": 'attachment; filename="workshop-bookings.csv"',
       "Cache-Control": "no-store",
     },
   });

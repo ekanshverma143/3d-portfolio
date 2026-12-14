@@ -1,10 +1,17 @@
 export const workshop = {
   title: "Build an AI agent that survives production",
-  price: 250,
-  seats: 20,
+  price: 2000,
   length: "Two hours",
-  /** Set once the slot is fixed, for example "Sunday 20 December, 8:00 PM IST". */
-  when: "",
+  /** Slot rules. Everything here is a setting, not a constant, so the window can change without a deploy. */
+  window: {
+    daysAhead: 21,
+    minNoticeHours: 24,
+    timeZone: "Asia/Kolkata",
+    /** Weekday slots, local time, 24h clock. Evenings only by default. */
+    weekday: { from: 19, to: 21 },
+    /** Weekend slots, local time. */
+    weekend: { from: 10, to: 21 },
+  },
   outcomes: [
     {
       title: "A tool layer you can trust",
@@ -26,8 +33,8 @@ export const workshop = {
   agenda: [
     {
       time: "0:00",
-      title: "The agent that demos and the agent that ships",
-      body: "What actually breaks in production: tool errors, loops with no exit, a write that ran twice, a bill nobody expected.",
+      title: "Your agent, on the table",
+      body: "We start from what you have. If you have nothing yet, we start from the reference agent below and build it together.",
     },
     {
       time: "0:15",
@@ -51,37 +58,37 @@ export const workshop = {
     },
     {
       time: "1:50",
-      title: "Shipping checklist",
-      body: "What to check before the first real user, and the questions to ask after the first week. Open floor after that.",
+      title: "Your next week",
+      body: "What to ship first, what to leave alone, and the questions to ask after the first real user. The last ten minutes are yours.",
     },
   ],
   goodFit: [
-    "You have built a demo agent and now it has to run unattended.",
+    "You have an agent that works in a demo and not in production.",
     "You are comfortable in Node or Python and know what an HTTP request is.",
-    "You want the code, the failure modes and the checklist, not slides.",
+    "You want your own code reviewed, not a course.",
   ],
   notFit: [
     "You have never written code. Two hours is too short to start there.",
-    "You want a tour of prompt tricks. This session is about the system around the model.",
+    "You want a tour of prompt tricks. This is about the system around the model.",
     "You need a certificate. I do not have one to give.",
   ],
   bring: [
-    "A laptop with Node 20 or newer (Python works too, the patterns port).",
-    "An API key from any model provider. The session costs a few rupees in tokens, no more.",
-    "A GitHub account, so you can push what you build and keep it.",
+    "Your laptop, with the code you want to work on if you have it.",
+    "Node 20 or newer, or Python 3.11 and up. The patterns port either way.",
+    "An API key from any model provider, so we can run things live.",
   ],
   faqs: [
     {
       q: "What does it cost?",
-      a: "₹250 for the two hours, and nothing today. You register free now. When twenty people are in, I message everyone with the date and the fee, and you pay only if you still want the seat.",
+      a: "₹2,000 for two hours, one person. You pay when you book the slot, and the money is the only thing that holds it.",
+    },
+    {
+      q: "How do I pick a time?",
+      a: "Pick any slot on this page. Those are real openings in my calendar, evenings and weekends, and the slot is taken the moment you book it.",
     },
     {
       q: "Do I need to know a framework?",
-      a: "No. Plain Node and the provider's own SDK. No agent framework, nothing to install beyond that.",
-    },
-    {
-      q: "What if more than twenty register?",
-      a: "The next twenty go on a waitlist for a second session. Register anyway, the first people on the list get the seats.",
+      a: "No. Plain Node or Python and the provider's own SDK. No agent framework, nothing to install beyond that.",
     },
     {
       q: "Can I drop out?",
