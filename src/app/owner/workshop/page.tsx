@@ -67,7 +67,7 @@ export default async function OwnerWorkshopPage() {
         </section>
       ) : (
         <section className="mt-8 overflow-x-auto rounded-2xl border border-line bg-panel">
-          <table className="w-full min-w-[46rem] text-left text-sm">
+          <table className="w-full min-w-[50rem] text-left text-sm">
             <thead className="border-b border-line text-xs text-muted">
               <tr>
                 <th className="px-4 py-3 font-normal">#</th>
@@ -76,6 +76,7 @@ export default async function OwnerWorkshopPage() {
                 <th className="px-4 py-3 font-normal">WhatsApp</th>
                 <th className="px-4 py-3 font-normal">Building</th>
                 <th className="px-4 py-3 text-right font-normal">Registered</th>
+                <th className="px-4 py-3 font-normal"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -94,6 +95,17 @@ export default async function OwnerWorkshopPage() {
                   <td className="px-4 py-3 font-mono text-xs">{s.whatsapp || "—"}</td>
                   <td className="max-w-[16rem] truncate px-4 py-3 text-muted">{s.stack || "—"}</td>
                   <td className="px-4 py-3 text-right font-mono text-xs text-faint">{when(s.at)}</td>
+                  <td className="px-2 py-3 text-right">
+                    <form method="post" action="/api/owner/workshop/remove">
+                      <input type="hidden" name="key" value={s.id || String(s.at)} />
+                      <button
+                        type="submit"
+                        className="cursor-pointer rounded-full border border-line-strong px-3 py-1 text-xs text-muted transition-colors hover:border-[#ff8a7a]/60 hover:text-[#ff8a7a]"
+                      >
+                        Remove
+                      </button>
+                    </form>
+                  </td>
                 </tr>
               ))}
             </tbody>
