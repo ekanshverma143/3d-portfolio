@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export function OwnerTabs({ active }: { active: "visitors" | "studio" }) {
+export function OwnerTabs({ active }: { active: "visitors" | "studio" | "workshop" }) {
   const tab = (href: string, label: string, on: boolean) => (
     <Link
       href={href}
@@ -13,6 +13,7 @@ export function OwnerTabs({ active }: { active: "visitors" | "studio" }) {
   return (
     <nav aria-label="Owner sections" className="inline-flex rounded-full border border-line-strong p-1">
       {tab("/owner", "Visitors", active === "visitors")}
+      {tab("/owner/workshop", "Workshop", active === "workshop")}
       {tab("/owner/studio", "Studio", active === "studio")}
     </nav>
   );
