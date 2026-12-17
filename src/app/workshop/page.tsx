@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Workshop: build an AI agent that survives production",
   description:
-    "A two hour one to one session where you build one AI agent end to end: the tool layer, approvals, retries, a budget cap and the evals that let it run unattended. Pick a time from my calendar.",
+    "A two hour one to one session where you build one AI agent end to end: the tool layer, approvals, retries, a budget cap and the evals that let it run unattended. Email me with what you want to build and we will find a time.",
   alternates: { canonical: "/workshop" },
 };
 
@@ -24,16 +24,16 @@ const label = `font-mono text-[11px] uppercase tracking-[0.16em] ${faint}`;
 
 const steps = [
   {
-    t: "Pick a slot",
-    b: "Real openings in my calendar, two hours each, evenings after seven and weekends. If it is not on this page, I am not free.",
+    t: "Email me what you want to build",
+    b: "Tell me what your agent does and where it hurts. A paragraph is enough, and the more specific the better.",
   },
   {
-    t: "Pay ₹2,000",
-    b: "Razorpay. The slot is held the moment the payment clears, and it is gone from this page for everyone else.",
+    t: "We agree a time",
+    b: "I check my calendar and come back with two hour slots that suit us both, evenings after seven and weekends.",
   },
   {
-    t: "Get the invite",
-    b: "The session goes on my calendar with you on it, and you get a calendar file for yours. I send the joining link the same day.",
+    t: "Pay ₹2,000 to hold it",
+    b: "The agreed time is held once the ₹2,000 is paid. The session goes on my calendar with you on it, and you get a calendar file for yours. I send the joining link the same day.",
   },
 ];
 
@@ -57,12 +57,12 @@ export default async function WorkshopPage() {
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a
-                  href="#book"
+                  href="mailto:ekanshverma143@gmail.com?subject=Workshop%20session"
                   className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#16150f] px-6 py-3.5 text-sm font-medium text-[#f7f4ec] transition-colors hover:bg-[#b8431f]"
                 >
-                  Pick a time
+                  Email me to book
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden className="size-3.5">
-                    <path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </a>
                 <p className={`text-sm ${faint}`}>

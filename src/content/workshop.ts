@@ -80,11 +80,11 @@ export const workshop = {
   faqs: [
     {
       q: "What does it cost?",
-      a: "₹2,000 for two hours, one person. You pay when you book the slot, and the money is the only thing that holds it.",
+      a: "₹2,000 for two hours, one person. You pay once we have agreed a time, and that is what holds it.",
     },
     {
-      q: "How do I pick a time?",
-      a: "Pick any slot on this page. Those are real openings in my calendar, evenings and weekends, and the slot is taken the moment you book it.",
+      q: "How do I book a time?",
+      a: "Email me and tell me roughly when suits you. I check my calendar and come back with times, and the one we agree is held for you.",
     },
     {
       q: "Do I need to know a framework?",
