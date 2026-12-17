@@ -58,13 +58,13 @@ export function Booking({ slots, calendar, payments, price, error }: Props) {
     return (
       <div className="rounded-2xl border border-[#ddd6c6] bg-white p-6">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#8a8578]">Booking</p>
-        <p className="mt-3 text-lg font-medium">Times open shortly</p>
+        <p className="mt-3 text-lg font-medium">Times are not open yet</p>
         <p className="mt-2 text-sm leading-relaxed text-[#4a473f]">
-          I am connecting my calendar to this page so you only ever see real openings. Email{" "}
+          Email{" "}
           <a href="mailto:ekanshverma143@gmail.com?subject=Workshop%20slot" className="underline decoration-[#b8431f] underline-offset-3">
             ekanshverma143@gmail.com
           </a>{" "}
-          and I will hold a time for you in the meantime.
+          and I will find a time with you directly.
         </p>
       </div>
     );
